@@ -14,7 +14,7 @@ short_description: Chat with Muse Glimmer 1.5 30B using text and images
 
 # Muse Glimmer 1.5 Chat
 
-[Open chat](https://townbox-glimmer-chat-ui.hf.space) · [Model card](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) · [Privacy](https://townbox-glimmer-chat-ui.hf.space/privacy)
+[Open chat](https://townbox-glimmer-free.hf.space) · [Model card](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) · [Privacy](https://townbox-glimmer-free.hf.space/privacy)
 
 This public demo runs [Hugging Face Chat UI](https://github.com/huggingface/chat-ui/tree/a9085f0c826092600f5eabefacfac4e97ef7f2d9) with an authenticated Hugging Face Inference Endpoint serving Meta's native BF16 checkpoint. You can ask about text and images, upload documents and adjust thinking effort. The model's default effort is extra high. Select low for quicker replies.
 

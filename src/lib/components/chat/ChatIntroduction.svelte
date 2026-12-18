@@ -1,10 +1,7 @@
 <script lang="ts">
 	import Logo from "$lib/components/icons/Logo.svelte";
 	import type { Model } from "$lib/types/Model";
-	import { usePublicConfig } from "$lib/utils/PublicConfig.svelte";
 	import CarbonTime from "~icons/carbon/time";
-
-	const publicConfig = usePublicConfig();
 
 	interface Props {
 		currentModel: Model;
@@ -15,15 +12,17 @@
 	let { currentModel, onmessage, children }: Props = $props();
 </script>
 
-<div class="my-auto flex -translate-y-12 flex-col items-center gap-6 px-4 text-center">
+<div
+	class="my-auto flex -translate-y-12 flex-col items-center gap-6 px-4 text-center [@media(max-height:620px)]:-translate-y-16 [@media(max-height:620px)]:gap-3"
+>
 	<div>
 		<h1
-			class="flex items-center justify-center gap-1 text-[1.7rem] font-semibold tracking-tight md:text-[2.55rem]"
+			class="flex items-center justify-center gap-1 text-[clamp(1.25rem,6.5vw,1.7rem)] font-semibold tracking-tight md:text-[2.55rem]"
 		>
-			<Logo classNames="size-11 md:size-16 dark:invert" />
-			{publicConfig.PUBLIC_APP_NAME}
+			<Logo classNames="size-9 min-[370px]:size-11 md:size-16 dark:invert" />
+			Muse Glimmer 1.5
 		</h1>
-		<p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+		<p class="mt-2 text-sm text-gray-500 dark:text-gray-400 [@media(max-height:620px)]:hidden">
 			Ask a question, attach an image or work through some code.
 		</p>
 	</div>
