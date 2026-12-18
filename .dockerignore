@@ -1,0 +1,6 @@
+*
+!.env
+!PRIVACY.md
+!src/
+!static/
+!entrypoint.sh
