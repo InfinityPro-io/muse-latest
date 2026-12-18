@@ -217,6 +217,12 @@
 			!(page.data.shared === true && page.route.id?.startsWith("/conversation/"))
 	);
 
+	// Keep the app's public social card separate from shared chat thumbnails.
+	const previewTitle = "Chat with Muse Glimmer 1.5";
+	const previewImage = $derived(`${publicConfig.assetPath}/muse-glimmer-1-5-v1.jpg`);
+	const previewAlt =
+		"Chat with Muse Glimmer 1.5. A woolly mascot and a crab use a laptop on a sunny pier.";
+
 	// Shared conversation views define their own social preview tags
 	// (see SharePreviewTags.svelte), so skip the generic ones there
 	let isSharedConversationView = $derived(
@@ -228,24 +234,23 @@
 <svelte:head>
 	<title>{publicConfig.PUBLIC_APP_NAME} - Chat with AI models</title>
 	<meta name="description" content={publicConfig.PUBLIC_APP_DESCRIPTION} />
-	<meta name="twitter:site" content="@huggingface" />
 
 	<!-- use those meta tags everywhere except on special listing pages -->
 	<!-- feel free to refacto if there's a better way -->
 	{#if !page.url.pathname.includes("/models/") && !isSharedConversationView}
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content="{publicConfig.PUBLIC_APP_NAME} - Chat with AI models" />
+		<meta name="twitter:title" content={previewTitle} />
 		<meta name="twitter:description" content={publicConfig.PUBLIC_APP_DESCRIPTION} />
-		<meta
-			name="twitter:image"
-			content="{publicConfig.PUBLIC_ORIGIN ||
-				page.url.origin}{publicConfig.assetPath}/thumbnail.png"
-		/>
-		<meta name="twitter:image:alt" content="{publicConfig.PUBLIC_APP_NAME} preview" />
-		<meta property="og:title" content="{publicConfig.PUBLIC_APP_NAME} - Chat with AI models" />
+		<meta name="twitter:image" content={previewImage} />
+		<meta name="twitter:image:alt" content={previewAlt} />
+		<meta property="og:title" content={previewTitle} />
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content="{publicConfig.PUBLIC_ORIGIN || page.url.origin}{base}" />
-		<meta property="og:image" content="{publicConfig.assetPath}/thumbnail.png" />
+		<meta property="og:image" content={previewImage} />
+		<meta property="og:image:alt" content={previewAlt} />
+		<meta property="og:image:type" content="image/jpeg" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
 		<meta property="og:description" content={publicConfig.PUBLIC_APP_DESCRIPTION} />
 		<meta property="og:site_name" content={publicConfig.PUBLIC_APP_NAME} />
 		<meta property="og:locale" content="en_US" />

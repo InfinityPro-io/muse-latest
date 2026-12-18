@@ -6,6 +6,7 @@ colorTo: indigo
 sdk: docker
 app_port: 7860
 pinned: false
+thumbnail: https://huggingface.co/spaces/townbox/glimmer-free/resolve/main/static/chatui/muse-glimmer-1-5-v1.jpg
 license: apache-2.0
 models:
   - meta-models/Muse-Glimmer-1.5-30B

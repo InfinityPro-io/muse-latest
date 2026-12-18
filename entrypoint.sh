@@ -1,6 +1,8 @@
 #!/bin/sh
 set -eu
 : "${OPENAI_API_KEY:?Set the inference key as a Space secret}"
+# Do not let upstream alias the relay-only key into unrelated Hub requests.
+export HF_TOKEN=""
 export PUBLIC_VERSION="$(node -p "require('./package.json').version")"
 export ORIGIN="https://${SPACE_HOST:-townbox-glimmer-free.hf.space}"
 export PUBLIC_ORIGIN="$ORIGIN"

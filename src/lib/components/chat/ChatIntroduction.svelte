@@ -19,7 +19,9 @@
 		<h1
 			class="flex items-center justify-center gap-1 text-[clamp(1.25rem,6.5vw,1.7rem)] font-semibold tracking-tight md:text-[2.55rem]"
 		>
-			<Logo classNames="size-9 min-[370px]:size-11 md:size-16 dark:invert" />
+			<span aria-hidden="true">
+				<Logo classNames="size-9 min-[370px]:size-11 md:size-16 dark:invert" />
+			</span>
 			Muse Glimmer 1.5
 		</h1>
 		<p class="mt-2 text-sm text-gray-500 dark:text-gray-400 [@media(max-height:620px)]:hidden">
