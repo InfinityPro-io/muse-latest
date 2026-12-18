@@ -2,6 +2,7 @@
 	import Logo from "$lib/components/icons/Logo.svelte";
 	import type { Model } from "$lib/types/Model";
 	import { usePublicConfig } from "$lib/utils/PublicConfig.svelte";
+	import CarbonTime from "~icons/carbon/time";
 
 	const publicConfig = usePublicConfig();
 
@@ -26,6 +27,13 @@
 			Ask a question, attach an image or work through some code.
 		</p>
 	</div>
+	<p
+		role="note"
+		class="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-balance text-amber-900 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200"
+	>
+		<CarbonTime class="size-4 shrink-0" aria-hidden="true" />
+		<span>This is a temporary test endpoint. I’ll shut it down within 24 hours.</span>
+	</p>
 	{#if currentModel.promptExamples?.length}
 		<div class="flex flex-wrap justify-center gap-2">
 			{#each currentModel.promptExamples as example}
