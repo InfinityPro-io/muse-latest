@@ -19,6 +19,8 @@ short_description: Chat with Muse Glimmer 1.5 30B using text and images
 
 This public demo runs [Hugging Face Chat UI](https://github.com/huggingface/chat-ui/tree/a9085f0c826092600f5eabefacfac4e97ef7f2d9) with an authenticated Hugging Face Inference Endpoint serving Meta's native BF16 checkpoint. You can ask about text and images, upload documents and adjust thinking effort. The model's default effort is extra high. Select low for quicker replies.
 
+Artifacts are on by default for interactive pages, diagrams and documents. You can turn them off in **Settings → Muse Glimmer 1.5 30B → Artifacts**. Avoid entering sensitive information in generated previews.
+
 The chat uses temporary storage. Conversations may disappear after a restart. Avoid sharing sensitive information. The demo limits each session and IP address to 12 messages per minute and each reply to 16,384 tokens including reasoning.
 
 ## Deployment
