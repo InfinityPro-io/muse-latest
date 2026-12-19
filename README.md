@@ -21,7 +21,7 @@ This public demo runs [Hugging Face Chat UI](https://github.com/huggingface/chat
 
 Artifacts are on by default for interactive pages, diagrams and documents. You can turn them off in **Settings → Muse Glimmer 1.5 30B → Artifacts**. Avoid entering sensitive information in generated previews.
 
-The chat uses temporary storage. Conversations may disappear after a restart. Avoid sharing sensitive information. The demo limits each session and IP address to 12 messages per minute and each reply to 16,384 tokens including reasoning.
+The chat uses temporary storage. Conversations may disappear after a restart. Avoid sharing sensitive information. The demo limits each session and IP address to 12 messages per minute and each reply to 65,536 tokens including reasoning.
 
 ## Deployment
 
