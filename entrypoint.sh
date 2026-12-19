@@ -1,12 +1,32 @@
 #!/bin/sh
 set -eu
-: "${OPENAI_API_KEY:?Set the inference key as a Space secret}"
-# Do not let upstream alias the relay-only key into unrelated Hub requests.
+
+export PORT="${PORT:-10000}"
+export HOST="0.0.0.0"
+export OPENAI_API_KEY="${OPENAI_API_KEY:-sk-local}"
 export HF_TOKEN=""
 export PUBLIC_VERSION="$(node -p "require('./package.json').version")"
-export ORIGIN="https://${SPACE_HOST:-townbox-glimmer-free.hf.space}"
+
+if [ -n "${RENDER_EXTERNAL_URL:-}" ]; then
+  export ORIGIN="${RENDER_EXTERNAL_URL%/}"
+elif [ -n "${SPACE_HOST:-}" ]; then
+  export ORIGIN="https://${SPACE_HOST}"
+else
+  export ORIGIN="http://localhost:${PORT}"
+fi
 export PUBLIC_ORIGIN="$ORIGIN"
-# Never pass the chat credential to the database.
-env -u OPENAI_API_KEY mongod --bind_ip 127.0.0.1 --dbpath /data/db --wiredTigerCacheSizeGB 0.5 \
-  --logpath /tmp/mongod.log --fork --quiet
+
+if [ -z "${MONGODB_URL:-}" ] || echo "$MONGODB_URL" | grep -qE '127\.0\.0\.1|localhost'; then
+  export MONGODB_URL="mongodb://127.0.0.1:27017"
+  export NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=220}"
+  env -u OPENAI_API_KEY mongod \
+    --bind_ip 127.0.0.1 \
+    --dbpath /data/db \
+    --wiredTigerCacheSizeGB 0.25 \
+    --logpath /tmp/mongod.log \
+    --fork --quiet
+else
+  export NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=384}"
+fi
+
 exec node --env-file=/app/.env --dns-result-order=ipv4first /app/server.js
