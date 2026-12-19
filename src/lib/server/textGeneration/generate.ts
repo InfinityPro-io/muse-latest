@@ -33,8 +33,7 @@ export async function* generate(
 		return;
 	}
 	yield* recoverGlimmer(
-		(retry, signal) =>
-			generateOnce(retry ? { ...ctx, reasoningEffort: "low" } : ctx, preprompt, signal),
+		(signal) => generateOnce(ctx, preprompt, signal),
 		ctx.abortController.signal
 	);
 }

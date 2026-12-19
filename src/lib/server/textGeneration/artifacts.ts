@@ -26,8 +26,6 @@ Allowed type values:
 - "code": code in any programming language; add language="..." to the tag. Shown with syntax highlighting, not executed.
 - "markdown": a formatted document (README, essay, report, guide). Rendered as rich text.
 
-Plan briefly. Write the implementation once, directly in the final artifact. For large requests prioritize a complete runnable version and close the artifact before adding optional details.
-
 HTML previews block external data requests and arbitrary script sources. Use inline data, procedural textures and scripts from https://cdn.jsdelivr.net, https://unpkg.com or https://cdnjs.cloudflare.com. For Three.js use an import map mapping "three" and "three/addons/" to the same pinned version on jsDelivr, followed by a module script.
 
 Live previews (html/react) run in a sandboxed iframe with no same-origin access: \`localStorage\`, \`sessionStorage\`, and cookies are unavailable and throw on access — keep state in in-memory JS variables instead of persisting to browser storage. The sandbox DOES allow: pointer lock (mouse-look games — request it in a click handler), fullscreen, device motion/orientation sensors (mobile tilt controls; call \`DeviceMotionEvent.requestPermission()\` from a tap where defined), gamepad input, clipboard writes, and media autoplay. Still blocked — never build features that depend on them: popups (\`window.open\` returns null), file downloads, camera, microphone, geolocation, and \`alert\`/\`confirm\`/\`prompt\` (silent no-ops — render status and confirmations with in-page UI instead).

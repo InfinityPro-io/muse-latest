@@ -4,7 +4,7 @@ import {
 	type MessageUpdate,
 } from "$lib/types/MessageUpdate";
 
-type Start = (retry: boolean, signal: AbortSignal) => AsyncIterable<MessageUpdate>;
+type Start = (signal: AbortSignal) => AsyncIterable<MessageUpdate>;
 
 /** A finish event is required. EOF alone is not evidence that an answer is complete. */
 export async function* recoverGlimmer(
@@ -21,7 +21,7 @@ export async function* recoverGlimmer(
 		let streamed = "";
 		let final: MessageFinalAnswerUpdate | undefined;
 		try {
-			for await (const event of start(retry, AbortSignal.any([signal, idle.signal]))) {
+			for await (const event of start(AbortSignal.any([signal, idle.signal]))) {
 				if (signal.aborted) return;
 				if (event.type === MessageUpdateType.FinalAnswer) {
 					final = event;
@@ -65,7 +65,7 @@ export async function* recoverGlimmer(
 			prefix = text;
 			yield {
 				type: MessageUpdateType.Notice,
-				text: "Glimmer stopped before answering. Retrying once with less thinking…",
+				text: "Glimmer stopped before answering. Retrying once…",
 			};
 			continue;
 		}
